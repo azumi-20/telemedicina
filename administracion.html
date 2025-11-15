@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .admin-header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .admin-header .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+        }
+
+        .admin-header .btn:hover {
+            background-color: #c82333;
+        }
+
+        .user-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .user-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            flex-grow: 1;
+        }
+
+        .user-info p {
+            margin: 5px 0;
+        }
+
+        .user-info strong {
+            color: #555;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        #message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .loading {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div id="admin-content">
+            <p class="loading">Cargando panel de administración...</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyARhmLNobM-h6WcU01b8cuDV2M3E8nlDb4",
+            authDomain: "pacientes-b0f93.firebaseapp.com",
+            projectId: "pacientes-b0f93",
+            storageBucket: "pacientes-b0f93.firebasestorage.app",
+            messagingSenderId: "578981073344",
+            appId: "1:578981073344:web:f36827b73367d163ab7825",
+            measurementId: "G-BFVLJJ13JE"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        const showAdminPanel = (users) => {
+            const adminContent = document.getElementById('admin-content');
+            adminContent.innerHTML = `
+                <div class="admin-header">
+                    <h1>Panel de Administración</h1>
+                    <a href="#" class="btn" id="signOutBtn">Cerrar Sesión</a>
+                </div>
+                <div class="user-list" id="userList">
+                    ${users.map(user => {
+                        const ultimoAcceso = user.ultimoAcceso ? user.ultimoAcceso.toDate().toLocaleString() : 'No registrado';
+                        return `
+                        <div class="user-card">
+                            <div class="user-info">
+                                <p><strong>UID:</strong> ${user.id}</p>
+                                <p><strong>Nombre:</strong> ${user.nombre || 'N/A'}</p>
+                                <p><strong>Correo:</strong> ${user.email || 'N/A'}</p>
+                                <p><strong>Último Acceso:</strong> ${ultimoAcceso}</p>
+                            </div>
+                            <div class="acciones">
+                                <a href="perfil-paciente.html?uid=${user.id}" class="btn btn-primary" target="_blank">Ver / Editar</a>
+                                <button class="btn btn-danger" data-uid="${user.id}">Eliminar</button>
+                            </div>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div id="message" style="display: none;"></div>
+            `;
+            document.getElementById('signOutBtn').addEventListener('click', () => auth.signOut().then(() => window.location.href = 'usuario.html'));
+            document.querySelectorAll('.user-card .btn-danger').forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    const uidToDelete = e.target.dataset.uid;
+                    if (confirm('¿Estás seguro de que quieres eliminar a este usuario?')) {
+                        try {
+                            await db.collection('pacientes').doc(uidToDelete).delete();
+                            alert('Usuario eliminado con éxito de Firestore. La lista se actualizará.');
+                            fetchUsers();
+                        } catch (error) {
+                            alert('Error al eliminar el usuario: ' + error.message);
+                        }
+                    }
+                });
+            });
+        };
+
+        const fetchUsers = async () => {
+            try {
+                const snapshot = await db.collection('pacientes').get();
+                const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                showAdminPanel(users);
+            } catch (error) {
+                console.error("Error al obtener usuarios: ", error);
+                document.getElementById('admin-content').innerHTML = `
+                    <div id="message" class="error">Error al cargar los usuarios: ${error.message}</div>
+                `;
+            }
+        };
+
+        const checkAdminStatus = async (user) => {
+            try {
+                const adminDoc = await db.collection('admins').doc(user.uid).get();
+                if (adminDoc.exists) {
+                    fetchUsers();
+                } else {
+                    alert('Acceso denegado. No eres un administrador.');
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error("Error al verificar el estado de administrador: ", error);
+                alert('Hubo un error al verificar tu estado de administrador.');
+                window.location.href = 'index.html';
+            }
+        };
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                checkAdminStatus(user);
+            } else {
+                window.location.href = 'usuario.html';
+            }
+        });
+    </script>
+</body>
+</html>

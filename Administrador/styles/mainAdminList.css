@@ -1,0 +1,349 @@
+.container{
+    padding: 50px 9% 30px;
+    transition: .5s;
+}
+
+.container.active{
+    padding: 50px 23% 30px;
+}
+
+.lista_admin{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.lista_admin .item_admin h2{
+    font-size: 35px;
+    color: var(--text-black);
+    font-weight: 800;
+}
+
+input{
+    padding: 15px 40px;
+    width: 20rem;
+    height: 6vh;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.item_admin i{
+    position: absolute;
+    transform: translateY(0.6rem);
+    margin-left: 1rem;
+    color: var( --text-black);
+}
+
+.item_admin .link_admin{
+    color: var(--text-light);
+}
+
+.borde{
+     background-color: var(--accent-color);
+    width: 15%;
+    height: 6vh;
+    border-radius: 20px;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container.active .borde {
+    margin-left: 10rem;
+    padding: 0px 80px;
+    width: 100%;
+    justify-content: center; /* contenido centrado */
+}
+
+.container.active .item_admin .link_admin{
+    text-align: center;
+}
+
+.container.active input{
+    margin-left: 5rem;
+}
+
+.container.active .item_admin i{
+    margin-left: 6rem;
+}
+/* --- ENCABEZADO --- */
+.marco_usuer {
+  padding-top: 2.5rem;
+}
+
+.lista_marco {
+  background-color: #ffffff;
+  width: 100%;
+  padding: 20px 25px;
+  border-radius: 14px;
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); */
+}
+
+.container.active .lista_marco {
+  width: 62rem;
+}
+
+.usuarios {
+  display: grid;
+  grid-template-columns: 80px 1fr 2fr 80px;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+
+.usuarios_list .link_usuario {
+  color: #222;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* --- LISTA DE USUARIOS --- */
+.marco_lista_user {
+  padding-top: 12px;
+}
+
+.lista_fb {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+/* Cada fila de usuario */
+.fb_user {
+  display: grid;
+  grid-template-columns: 80px 1fr 2fr 80px;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.fb_user:hover {
+  background: #f9f9f9;
+  transform: scale(1.01);
+}
+
+.fb_user a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+}
+
+.fb_user a:hover {
+  color: #007bff;
+}
+
+/* Ícono eliminar */
+.fb_user .ri-delete-bin-fill {
+  font-size: 1.3rem;
+  color: #ff4d4d;
+  cursor: pointer;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.fb_user .ri-delete-bin-fill:hover {
+  color: #d63031;
+}
+
+
+
+
+
+/* ===================== */
+/* RESPONSIVE PRINCIPAL   */
+/* ===================== */
+
+/* TABLET (≤992px) */
+@media (max-width: 992px) {
+    .container {
+        padding: 50px 5%;
+        margin-left: 80px; /* espacio para menú lateral cerrado */
+        transition: 0.5s;
+    }
+
+    .container.active {
+        margin-left: 260px; /* espacio para menú lateral abierto */
+        padding: 50px 2%;
+    }
+
+    /* LISTA ADMIN */
+    .lista_admin {
+        flex-direction: column;
+        align-items: flex-start; /* izquierda */
+        gap: 1rem;
+    }
+
+    .item_admin {
+        position: relative;
+        width: 100%;
+    }
+
+    /* Input con ícono */
+    .item_admin input {
+        width: 100%;
+        max-width: 300px;
+        padding-left: 35px; /* espacio para ícono */
+        margin-left: 0;
+    }
+
+    .item_admin i {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        margin-left: 0;
+    }
+
+    /* Botón centrado */
+    .borde {
+        width: 100%;
+        margin-left: 0;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center; /* contenido centrado */
+        text-align: center;
+    }
+
+    .container.active input {
+        margin-left: 0;
+    }
+
+    .container.active .item_admin i {
+        margin-left: 0;
+    }
+
+    /* GRID USUARIOS */
+    .usuarios, .fb_user {
+        grid-template-columns: 60px 2fr 3fr 60px;
+        text-align: left; /* alineado a la izquierda */
+        gap: 10px;
+    }
+
+    .lista_marco {
+        width: 100%;
+    }
+}
+
+/* MÓVIL (≤576px) */
+@media (max-width: 576px) {
+    .container {
+        padding: 20px;
+        margin-left: 80px;
+    }
+
+    .container.active {
+        margin-left: 260px;
+        padding: 20px 10px;
+    }
+
+    /* LISTA ADMIN */
+    .lista_admin {
+        flex-direction: column;
+        align-items: flex-start; /* izquierda */
+        gap: 0.5rem;
+    }
+
+    .lista_admin .item_admin h2 {
+        font-size: 1.8rem;
+        text-align: left;
+    }
+
+    .item_admin {
+        position: relative;
+        width: 100%;
+    }
+
+    /* Input con ícono */
+    input {
+        width: 100%;
+        max-width: 250px;
+        padding: 10px 15px 10px 35px; /* espacio para ícono */
+        font-size: 0.9rem;
+        margin-left: 0;
+    }
+
+    .item_admin i {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+    }
+
+    /* Botón centrado */
+    .borde {
+        width: 90%;
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center; /* contenido centrado */
+        text-align: center;
+    }
+
+    /* GRID USUARIOS */
+    .usuarios, .fb_user {
+        grid-template-columns: 50px 3fr 4fr 60px;
+        text-align: left; /* alineado a la izquierda */
+        font-size: 14px;
+        gap: 5px;
+    }
+
+    .fb_user a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .lista_marco {
+        width: 100%;
+    }
+}
+
+/* EXTRA PEQUEÑO (≤360px) */
+@media (max-width: 360px) {
+    .container {
+        padding: 10px;
+        margin-left: 80px;
+    }
+
+    .container.active {
+        margin-left: 260px;
+        padding: 10px 5px;
+    }
+
+    .lista_admin .item_admin h2 {
+        font-size: 1.4rem;
+    }
+
+    input {
+        max-width: 100%;
+        font-size: 0.8rem;
+    }
+
+    .borde {
+        width: 100%;
+        padding: 8px 0;
+        justify-content: center;
+    }
+
+    .usuarios, .fb_user {
+        grid-template-columns: 1fr; /* tipo tarjeta */
+        text-align: left;
+        font-size: 13px;
+    }
+
+    .fb_user a {
+        display: block;
+        margin: 3px 0;
+    }
+}

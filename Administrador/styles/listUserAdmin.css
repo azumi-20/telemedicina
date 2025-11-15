@@ -1,0 +1,117 @@
+:root{
+    --primary-color: #1A7EF9;
+    --primary-dark: #0D47A1;
+    --primary-light: #4A90E2;
+    --accent-color: #37B5A7;
+    --text-light: #F4F7F6;
+    --background-color: #F0F4F8;
+    --text-black: #000000;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--background-color);
+}
+
+.header{
+    overflow: hidden;
+}
+
+.nav_menu{
+    position: fixed;
+    width: 80px;
+    height: 100%;
+    background-color: var(--accent-color);
+    top: 0; left: 0;
+    padding: 5rem 15px;
+    transition: .5s;
+}
+
+.nav_menu.active{
+    width: 260px;
+}
+
+.menu_lateral img{
+    position: absolute;
+    left: 60%;/*pogramacion al tocal al icono,antes 90 luego 50*/
+    margin-left: -3rem;
+    transform: translateY(-40%);
+    width: 90px; height: 90px;
+    cursor: pointer;
+    transition: .3s;/*pogramacion al tocal al icono*/
+}
+
+.nav_menu.active .menu_lateral img{
+    width: 170px;
+    height: 170px;
+    transform: translateY(-40%);
+    margin-left: -7rem;
+}
+
+.nav_menu .nav_list{
+    margin-top: 80px;
+}
+
+.nav_menu.active .nav_list{
+    margin-top: 80px;
+}
+
+ul{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+}
+
+.nav_list .item_list{
+    width: 100%;
+    height: 46px;
+    line-height: 50px;
+    margin: 10px 0px;
+}
+
+.item_list a{
+    color: var(--text-light);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    transition: .5s;
+    white-space: nowrap;
+}
+
+.item_list i{
+    color: var(--background-color);
+    font-size: 25px;
+}
+
+.nav_list .item_list.user a,
+.nav_list .item_list a:hover{
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.item_list i{
+    max-width: 50px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    padding: 0px 10px;
+}
+
+.nav_menu .link_menu{
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s;
+}
+
+.nav_menu.active .link_menu{
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: calc(1s *var(--1));
+}

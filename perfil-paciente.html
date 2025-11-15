@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil de Paciente</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        .perfil-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .perfil-header {
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .perfil-header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        .seccion-info {
+            margin-bottom: 30px;
+        }
+
+        .seccion-info h2 {
+            color: #555;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .loading {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+        }
+
+        #message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+        }
+
+        #message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        #message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="perfil-container">
+        <div id="perfil-content">
+            <p class="loading">Cargando perfil...</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script>
+        // 1. Configura tus credenciales de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyARhmLNobM-h6WcU01b8cuDV2M3E8nlDb4",
+            authDomain: "pacientes-b0f93.firebaseapp.com",
+            projectId: "pacientes-b0f93",
+            storageBucket: "pacientes-b0f93.firebasestorage.app",
+            messagingSenderId: "578981073344",
+            appId: "1:578981073344:web:f36827b73367d163ab7825",
+            measurementId: "G-BFVLJJ13JE"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        let currentUserId = null;
+
+        // Función para mostrar mensajes de estado
+        const showMessage = (msg, type) => {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = msg;
+            messageDiv.className = type;
+            messageDiv.style.display = 'block';
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        };
+
+        // Función para cargar los datos del perfil
+        const loadProfile = async (uid) => {
+            const perfilContent = document.getElementById('perfil-content');
+            perfilContent.innerHTML = '<p class="loading">Cargando perfil...</p>';
+            try {
+                const docRef = db.collection('pacientes').doc(uid);
+                const doc = await docRef.get();
+                if (doc.exists) {
+                    const data = doc.data();
+                    perfilContent.innerHTML = `
+                        <div id="message" style="display: none;"></div>
+                        <header class="perfil-header">
+                            <h1>Perfil de Paciente</h1>
+                            <p><strong>ID de usuario:</strong> ${doc.id}</p>
+                        </header>
+                        <form id="perfilForm">
+                            <section class="seccion-info">
+                                <h2>Información Personal</h2>
+                                <div class="form-group">
+                                    <label for="fullName">Nombre Completo:</label>
+                                    <input type="text" id="fullName" value="${data.nombre || ''}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Correo Electrónico:</label>
+                                    <input type="email" id="email" value="${data.email || ''}" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+                                    <input type="date" id="fechaNacimiento" value="${data.fechaNacimiento || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="genero">Género:</label>
+                                    <select id="genero">
+                                        <option value="">Seleccionar</option>
+                                        <option value="Femenino" ${data.genero === 'Femenino' ? 'selected' : ''}>Femenino</option>
+                                        <option value="Masculino" ${data.genero === 'Masculino' ? 'selected' : ''}>Masculino</option>
+                                        <option value="No binario" ${data.genero === 'No binario' ? 'selected' : ''}>No binario</option>
+                                        <option value="Prefiero no decir" ${data.genero === 'Prefiero no decir' ? 'selected' : ''}>Prefiero no decir</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono">Teléfono:</label>
+                                    <input type="tel" id="telefono" value="${data.telefono || ''}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactoEmergencia">Contacto de Emergencia:</label>
+                                    <input type="text" id="contactoEmergencia" value="${data.contactoEmergencia || ''}">
+                                </div>
+                            </section>
+
+                            <hr>
+
+                            <section class="seccion-info">
+                                <h2>Historial Médico</h2>
+                                <div class="form-group">
+                                    <label for="alergias">Alergias:</label>
+                                    <textarea id="alergias">${data.alergias || ''}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="condicionesCronicas">Condiciones Crónicas:</label>
+                                    <textarea id="condicionesCronicas">${data.condicionesCronicas || ''}</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="medicamentos">Medicamentos Actuales:</label>
+                                    <textarea id="medicamentos">${data.medicamentos || ''}</textarea>
+                                </div>
+                            </section>
+
+                            <div class="acciones">
+                                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                                <button type="button" class="btn btn-danger" id="eliminarBtn">Eliminar Perfil</button>
+                            </div>
+                        </form>
+                    `;
+                    document.getElementById('perfilForm').addEventListener('submit', handleUpdate);
+                    document.getElementById('eliminarBtn').addEventListener('click', handleDelete);
+                } else {
+                    perfilContent.innerHTML = '<p>No se encontró el perfil de este paciente. Por favor, crea uno.</p>';
+                    // Opción para crear un perfil si no existe
+                    perfilContent.innerHTML += `<div class="acciones"><button id="crearBtn" class="btn btn-primary">Crear Perfil</button></div>`;
+                    document.getElementById('crearBtn').addEventListener('click', handleCreate);
+                }
+            } catch (error) {
+                console.error("Error al cargar el perfil: ", error);
+                perfilContent.innerHTML = '<p>Hubo un error al cargar el perfil. Por favor, intente de nuevo.</p>';
+            }
+        };
+
+        // Escucha el estado de autenticación
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadProfile(currentUserId);
+            } else {
+                window.location.href = 'usuario.html'; // Redirigir si no hay sesión
+            }
+        });
+
+        // Funciones para manejar las acciones (Guardar, Eliminar, Crear)
+        const handleUpdate = async (e) => {
+            e.preventDefault();
+            const form = document.getElementById('perfilForm');
+            const data = {
+                nombre: form.fullName.value,
+                fechaNacimiento: form.fechaNacimiento.value,
+                genero: form.genero.value,
+                telefono: form.telefono.value,
+                contactoEmergencia: form.contactoEmergencia.value,
+                alergias: form.alergias.value,
+                condicionesCronicas: form.condicionesCronicas.value,
+                medicamentos: form.medicamentos.value
+            };
+            try {
+                await db.collection('pacientes').doc(currentUserId).update(data);
+                showMessage('Perfil actualizado con éxito!', 'success');
+            } catch (error) {
+                showMessage('Error al guardar: ' + error.message, 'error');
+            }
+        };
+
+        const handleDelete = async () => {
+            if (!confirm('¿Estás seguro de que quieres eliminar tu perfil y todos tus datos? Esta acción es irreversible.')) {
+                return;
+            }
+            try {
+                await db.collection('pacientes').doc(currentUserId).delete();
+                showMessage('Perfil eliminado con éxito.', 'success');
+                setTimeout(() => {
+                    auth.signOut();
+                }, 1500); // Cierra sesión después de un breve retraso
+            } catch (error) {
+                showMessage('Error al eliminar: ' + error.message, 'error');
+            }
+        };
+
+        const handleCreate = async () => {
+            const initialData = {
+                nombre: '',
+                email: auth.currentUser.email,
+                fechaNacimiento: '',
+                genero: '',
+                telefono: '',
+                contactoEmergencia: '',
+                alergias: '',
+                condicionesCronicas: '',
+                medicamentos: ''
+            };
+            try {
+                await db.collection('pacientes').doc(currentUserId).set(initialData);
+                showMessage('Perfil creado con éxito! Ahora puedes llenarlo.', 'success');
+                loadProfile(currentUserId);
+            } catch (error) {
+                showMessage('Error al crear el perfil: ' + error.message, 'error');
+            }
+        };
+    </script>
+</body>
+</html>

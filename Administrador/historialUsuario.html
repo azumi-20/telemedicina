@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Administrador</title>
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="icon" href="./asset/logo-removebg-preview.png" type="image/x-icon" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./styles/perfil.css">
+    <link rel="stylesheet" href="./styles/listUserAdmin.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav_menu">
+            <div class="menu_lateral">
+            <a href="./listUserAdmin.html">
+            <img src="./asset/logo-removebg-preview.png" alt="" class="abierto">
+            </a>
+            </div>
+        </nav>
+    </header>
+<main>
+  <section class="container">
+    <div class="datos_del_usuario">
+
+      <!-- Perfil del lado izquierdo -->
+      <div class="datos_personales">
+        <div class="perfil_usuario admin">
+          <h1>Perfil del Administrador</h1>
+          <div class="informacion_user">
+            <p class="nombre"><i class="ri-user-3-line"></i></p>
+            <!-- <p class="telefono"><i class="ri-phone-fill"></i></p> -->
+            <p class="correo"><i class="ri-mail-line"></i></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho -->
+      <div class="datos_modificables">
+        <div class="perfil_administrativos">
+          <h2>Datos Administrativos</h2>
+
+          <form class="row g-3 needs-validation" novalidate>
+
+            <!-- Cargo -->
+            <div class="col-md-6 position-relative">
+              <label for="cargoAdmin" class="form-label">Cargo</label>
+              <input type="text" class="form-control" id="cargoAdmin" placeholder="Administrador General" required>
+            </div>
+
+            <!-- ID Empleado -->
+            <div class="col-md-6 position-relative">
+              <label for="idEmpleado" class="form-label">ID de Empleado</label>
+              <input type="text" class="form-control" id="idEmpleado" placeholder="ADM-001" disabled>
+            </div>
+
+            <!-- DNI -->
+            <div class="col-md-6 position-relative">
+              <label for="dni" class="form-label">Número de Identidad</label>
+              <input type="text" class="form-control" id="dni" placeholder="0801-1990-00000" required>
+            </div>
+
+            <!-- Departamento -->
+            <div class="col-md-6 position-relative">
+              <label for="departamento" class="form-label">Departamento</label>
+              <input type="text" class="form-control" id="departamento" placeholder="Administración" required>
+            </div>
+
+            <!-- Fecha de Ingreso -->
+            <div class="col-md-6 position-relative">
+              <label for="fechaIngreso" class="form-label">Fecha de Ingreso</label>
+              <input type="date" class="form-control" id="fechaIngreso" required>
+            </div>
+
+            <!-- Turno -->
+            <div class="col-md-6 position-relative">
+              <label for="turno" class="form-label">Turno</label>
+              <select class="form-select" id="turno" required>
+                <option selected disabled value="">Seleccione...</option>
+                <option>Matutino</option>
+                <option>Vespertino</option>
+                <option>Nocturno</option>
+              </select>
+            </div>
+
+            <!-- Correo institucional -->
+            <div class="col-md-6 position-relative">
+              <label for="correoInst" class="form-label">Correo Institucional</label>
+              <input type="email" class="form-control" id="correoInst" placeholder="jperez@clinicahc.com">
+            </div>
+
+            <!-- Teléfono interno -->
+            <div class="col-md-6 position-relative">
+              <label for="telefonoInt" class="form-label">Teléfono Interno</label>
+              <input type="text" class="form-control" id="telefonoInt" placeholder="Ext. 204">
+            </div>
+
+            <!-- Estado de la Cuenta -->
+            <div class="col-md-6 position-relative">
+              <label for="estadoCuenta" class="form-label">Estado de la Cuenta</label>
+              <select class="form-select" id="estadoCuenta" required>
+                <option selected disabled value="">Seleccione...</option>
+                <option>Activo</option>
+                <option>Inactivo</option>
+                <option>En revisión</option>
+              </select>
+            </div>
+
+            <!-- Observaciones -->
+            <div class="col-md-12 position-relative">
+              <label for="observacionesAdmin" class="form-label">Observaciones</label>
+              <textarea class="form-control" id="observacionesAdmin" rows="3" placeholder="Notas administrativas..."></textarea>
+            </div>
+
+            <!-- Botón -->
+            <div class="col-12 text-center mt-3">
+              <button class="btn btn-primary" type="submit">Guardar Cambios</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+      <!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <!-- Configuración Firebase -->
+    <script src="./app/configuracion.js"></script>
+    <script src="./app/perfilAdmi.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

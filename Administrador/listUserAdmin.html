@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador</title>
+    <link rel="icon" href="./asset/logo-removebg-preview.png" type="image/x-icon" />
+    <link rel="stylesheet" href="./styles/listUserAdmin.css">
+    <link rel="stylesheet" href="./styles/responsiList.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="./styles/mainAdminList.css">
+</head>
+<body>
+      <!--==================== HEADER FALTA RESPONSI====================-->
+<header class="header">
+       <nav class="nav_menu">
+            <div class="menu_lateral">
+            <img src="./asset/logo-removebg-preview.png" alt="" class="abierto">
+            </div>
+
+            <ul class="nav_list">
+                <li class="item_list user">
+                    <a href="#" class="nav_link ">
+                        <i class="ri-file-list-3-line"></i>
+                        <span class="link_menu " style="--i:1;">Usuarios</span>
+                    </a>
+                </li>
+                <li class="item_list">
+                    <a href="#" class="nav_link perfil">
+                        <i class="ri-group-line"></i>
+                        <span class="link_menu" style="--i:2;">Perfil</span>
+                    </a>
+                </li>
+ <li class="item_list">
+  <a href="#" class="nav_link cerrar">
+    <i class="ri-close-circle-fill"></i>
+    <span class="link_menu" style="--i:3;">Cerrar</span>
+  </a>
+</li>
+
+            </ul>
+        </nav> 
+</header>
+
+    <!--==================== MAIN ====================-->
+<main class="container">
+    <section >
+        <div class="administrado_container ">
+            <ul class="lista_admin">
+                <li class="item_admin">
+                    <a href="#" class="link_admin"> <h2>Administrador</h2></a>
+                </li>
+                <li class="item_admin">
+                    <a href="#" class="link_admin"> 
+                        <i class="ri-user-search-line"></i>
+                        <input type="text" placeholder="usuario" id="buscar">
+                    </a>
+                </li>
+                <li class="item_admin borde">
+                    <a href="#" class="link_admin nombress ">
+                        <!-- Carla Lopez -->
+                        <!-- <i class="ri-user-line iconos"></i> -->
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+<section class="marco_usuer">
+  <div class="lista_marco">
+    <ul class="usuarios">
+      <li class="usuarios_list"><a href="#" class="link_usuario">ID</a></li>
+      <li class="usuarios_list"><a href="#" class="link_usuario">Nombre</a></li>
+      <li class="usuarios_list"><a href="#" class="link_usuario">Correo</a></li>
+      <li class="usuarios_list"><a href="#" class="link_usuario">Borrar</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="marco_lista_user">
+  <div class="lista_user_fb">
+    <ul class="lista_fb">
+        <li class="fb_user">
+        <a href="./perfilAdmin.html" class="link_usuario">001</a>
+        <a href="#" class="link_usuario">Ana María López</a>
+        <a href="#" class="link_usuario">ana.lopez@gmail.com</a>
+        <a href="#" class="link_usuario"><i class="ri-delete-bin-fill"></i></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+  <!-- Firebase v8 -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <!-- Configuración Firebase -->
+    <script src="./app/configuracion.js"></script>
+    <script src="./app/mostrarUsuarios.js"></script>
+    <script src="../loginAdmin.js"></script>
+    <script src="./app/listUserAdmin.js"></script>
+</body>
+</html>
